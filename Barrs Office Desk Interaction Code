@@ -1,0 +1,21 @@
+distance_to_barr = point_distance(x, y, obj_detective_bar.x, obj_detective_bar.y);
+
+if (keyboard_check_pressed(ord("E")) && distance_to_barr <= 40 && !case_file_collected) 
+{
+	//this is called a struct and it is a way of grouping related info under 1 variable
+	var item_data = {
+	name:  "Case Folder",
+	sprite: spr_case_file,
+	category: "Tools",
+	objectives: ["Collect evidence. ", "Speak with the witness. ", "Close off the crime scene"]
+	};
+	
+	case_file_collected = true;
+	
+	//this adds the object into a predefined "create event" associated with the object storing the array, in this case it's detective barr
+	array_push(obj_detective_bar.inventory, item_data);
+	
+	
+	show_debug_message(item_data.name); //writing the .name after the inventory call uses the struct
+	
+}	
